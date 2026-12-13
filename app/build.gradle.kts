@@ -1,4 +1,4 @@
-import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import com. example 
 
 plugins {
   alias(libs.plugins.android.application)
