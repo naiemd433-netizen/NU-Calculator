@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "AcademicRecord": {
+      "title": "AcademicRecord",
+      "description": "A student's National University department CGPA record containing 1st to 4th year courses, credits, grades, and quick year-wise totals.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this academic record."
+        },
+        "profileName": {
+          "type": "string",
+          "description": "Display label for this academic record or degree profile."
+        },
+        "facultyId": {
+          "type": "string",
+          "description": "National University faculty identifier (arts, social_science, business, science, custom)."
+        },
+        "departmentId": {
+          "type": "string",
+          "description": "Department identifier from the NU catalog or custom."
+        },
+        "departmentNameEn": {
+          "type": "string",
+          "description": "English department name."
+        },
+        "departmentNameBn": {
+          "type": "string",
+          "description": "Bangla department name."
+        },
+        "sessionLabel": {
+          "type": "string",
+          "description": "Optional academic session label such as 2021-22."
+        },
+        "calculationMode": {
+          "type": "string",
+          "enum": ["PAPER_WISE", "YEAR_WISE"],
+          "description": "Active calculation mode for consolidated CGPA."
+        },
+        "years": {
+          "type": "array",
+          "description": "List of AcademicYearEntry maps (1st to 4th year) with course grades and quick totals."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "profileName",
+        "facultyId",
+        "departmentId",
+        "departmentNameEn",
+        "departmentNameBn",
+        "sessionLabel",
+        "calculationMode",
+        "years",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/AcademicRecord" },
+      "description": "Per-user National University Honours CGPA records isolated by userId."
+    }
+  }
+}
